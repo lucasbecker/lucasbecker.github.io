@@ -10,6 +10,7 @@ interface CircularTextProps {
   spinDuration?: number;
   onHover?: HoverBehavior;
   className?: string;
+  onHoverChange?: (hovering: boolean) => void;
 }
 
 function getRotationTransition(duration: number, from: number, loop = true) {
@@ -35,6 +36,7 @@ export default function CircularText({
   spinDuration = 20,
   onHover = "speedUp",
   className = "",
+  onHoverChange,
 }: CircularTextProps) {
   const letters = Array.from(text);
   const controls = useAnimation();
@@ -50,6 +52,7 @@ export default function CircularText({
   }, [spinDuration, text, onHover, controls, rotation]);
 
   function handleHoverStart() {
+    onHoverChange?.(true);
     const start = rotation.get();
     if (!onHover) return;
 
@@ -81,6 +84,7 @@ export default function CircularText({
   }
 
   function handleHoverEnd() {
+    onHoverChange?.(false);
     const start = rotation.get();
     controls.start({
       rotate: start + 360,

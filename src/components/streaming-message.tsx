@@ -1,10 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useTypewriter } from "@/hooks/use-typewriter";
 import CircularText from "./circular-text";
+
+// Passar o mouse no spinner acelera a digitação.
+const HOVER_SPEED = 5;
 
 interface StreamingMessageProps {
   text: string;
@@ -15,7 +18,8 @@ export default function StreamingMessage({
   text,
   onDone,
 }: StreamingMessageProps) {
-  const { displayed, done } = useTypewriter(text, true);
+  const [fast, setFast] = useState(false);
+  const { displayed, done } = useTypewriter(text, true, fast ? HOVER_SPEED : 1);
   const calledDone = useRef(false);
 
   useEffect(() => {
@@ -35,7 +39,12 @@ export default function StreamingMessage({
 
       {!done && (
         <div className="pt-2">
-          <CircularText text="LCS*BCKR*" onHover="goBonkers" spinDuration={2} />
+          <CircularText
+            text="LCS*BCKR*"
+            onHover="goBonkers"
+            spinDuration={2}
+            onHoverChange={setFast}
+          />
         </div>
       )}
     </div>
