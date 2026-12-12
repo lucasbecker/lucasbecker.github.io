@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { motion, useAnimation, useMotionValue } from "framer-motion";
-import "./circular-text.css";
 
 type HoverBehavior = "slowDown" | "speedUp" | "pause" | "goBonkers";
 
@@ -92,7 +91,7 @@ export default function CircularText({
 
   return (
     <motion.div
-      className={`circular-text ${className}`}
+      className={`relative size-12 cursor-pointer rounded-full text-center font-black text-accent ${className}`}
       style={{ rotate: rotation }}
       initial={{ rotate: 0 }}
       animate={controls}
@@ -106,7 +105,11 @@ export default function CircularText({
         const y = factor * i;
         const transform = `rotateZ(${rotationDeg}deg) translate3d(${x}px, ${y}px, 0)`;
         return (
-          <span key={i} style={{ transform, WebkitTransform: transform }}>
+          <span
+            key={i}
+            className="absolute inset-0 inline-block text-[10px] tracking-[0.05em] transition-all duration-500 ease-[cubic-bezier(0,0,0,1)]"
+            style={{ transform, WebkitTransform: transform }}
+          >
             {letter}
           </span>
         );
