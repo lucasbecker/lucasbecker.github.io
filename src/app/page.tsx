@@ -8,8 +8,6 @@ import ChatView from "@/components/chat-view";
 import TopMenu from "@/components/top-menu";
 import { useChat } from "@/hooks/use-chat";
 
-// mx-auto mt-4 w-full flex-1 px-4 md:px-8 lg:mt-6 max-w-7xl h-full !mt-0 flex flex-col items-center gap-8 md:px-14 3xl:px-20 pt-[10vh] md:pt-[20vh] max-sm:!px-1 relative
-
 export default function Home() {
   const { state, dispatch, markAssistantDone, goBack } = useChat();
   const chatTitle =

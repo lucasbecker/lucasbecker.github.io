@@ -31,7 +31,7 @@ export default function ActionButtons({
           type="button"
           disabled={disabled}
           onClick={() => onCommand(key)}
-          className="rounded-lg px-3 text-sm h-8 transition-colors duration-fast text-white bg-[#2d2d2d] hover:bg-[#363636] flex items-center justify-center gap-1 cursor-pointer"
+          className="rounded-lg px-3 text-sm h-8 transition-colors duration-150 text-white bg-[#2d2d2d] hover:bg-[#363636] flex items-center justify-center gap-1 cursor-pointer"
         >
           <span className="text-[#97958c] -ml-1 size-5 flex items-center justify-center">
             {ICONS[key]}
