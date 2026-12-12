@@ -1,156 +1,107 @@
 "use client";
 
-import { ReactNode } from "react";
-import {
-  EnvelopeClosedIcon,
-  LinkedInLogoIcon,
-  GitHubLogoIcon,
-  TwitterLogoIcon,
-} from "@radix-ui/react-icons";
-
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Card, CardHeader } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-
-import { ThemeModeToggle } from "@/components/theme-mode-toggle";
-import { RESUME_DATA } from "@/data/resume";
-
-const ICON: Record<string, ReactNode> = {
-  Email: <EnvelopeClosedIcon />,
-  LinkedIn: <LinkedInLogoIcon />,
-  GitHub: <GitHubLogoIcon />,
-  Twitter: <TwitterLogoIcon />,
-};
+import Greeting from "@/components/greeting";
+import CircularText from "@/components/circular-text";
+import InputBox from "@/components/input-box";
+import ActionButtons from "@/components/action-buttons";
+import ChatView from "@/components/chat-view";
+import TopMenu from "@/components/top-menu";
+import ModelSelector from "@/components/model-selector";
+import { GhostIcon, SidebarIcon } from "@/components/icons";
+import { useChat } from "@/hooks/use-chat";
 
 export default function Home() {
+  const { state, dispatch, markAssistantDone, goBack } = useChat();
+  const chatTitle =
+    state.messages.find((message) => message.role === "user")?.text ??
+    "Nova conversa";
+
   return (
-    <main className="flex min-h-dvh flex-col items-center gap-6 p-6 relative">
-      <div className="flex items-center w-full justify-end print:hidden">
-        <ThemeModeToggle />
-      </div>
+    <div className="flex h-full flex-col overflow-hidden bg-bg">
+      {/* ── Landing view ─────────────────────────────────────────── */}
+      {state.view === "landing" && (
+        <header className="flex h-11 shrink-0 items-center justify-between px-4">
+          <span
+            aria-hidden="true"
+            className="flex size-8 cursor-not-allowed items-center justify-center text-text"
+          >
+            <SidebarIcon size={18} />
+          </span>
+          <span
+            aria-hidden="true"
+            className="flex size-8 cursor-not-allowed items-center justify-center text-text"
+          >
+            <GhostIcon size={18} />
+          </span>
+        </header>
+      )}
+      {state.view === "landing" && (
+        <main
+          id="conteudo"
+          className="animate-view-in mx-auto max-w-7xl w-full flex flex-1 flex-col items-center gap-8 px-4 pt-[18vh] md:pt-[26vh]"
+        >
+          <h1 className="sr-only">Lucas Becker Felisberto - Desenvolvedor Full Stack</h1>
+          <p className="sr-only">
+            Portfólio de Lucas Becker Felisberto, desenvolvedor de software
+            Full Stack especialista em Front-End. Use as ações rápidas ou digite
+            / para ver currículo, projetos e contatos.
+          </p>
+          <div className="flex w-full max-w-164 flex-col gap-8">
+            {/* CircularText + greeting */}
+            <div className="flex items-center justify-center gap-3 flex-wrap">
+              <CircularText
+                text="LCS*BCKR*"
+                onHover="goBonkers"
+                spinDuration={20}
+              />
 
-      <section className="flex items-start justify-between gap-3 w-full max-w-xl">
-        <div className="flex flex-col gap-3">
-          <div>
-            <h1 className="text-xl font-semibold text-pretty">
-              {RESUME_DATA.name}
-            </h1>
+              <Greeting />
+            </div>
 
-            <p className="font-light tracking-tight text-muted-foreground text-justify text-pretty">
-              {RESUME_DATA.about}
-            </p>
+            {/* Input + actions */}
+            <div className="flex flex-col gap-4">
+              <InputBox onCommand={dispatch} disabled={state.isTyping} />
+              <div className="flex justify-center">
+                <ActionButtons onCommand={dispatch} disabled={state.isTyping} />
+              </div>
+            </div>
           </div>
+        </main>
+      )}
 
-          <div className="mt-0 pt-0 flex gap-x-2 text-sm text-muted-foreground max-[460px]:absolute max-[460px]:top-6 max-[460px]:left-[50%] max-[460px]:translate-x-[-50%] print:hidden">
-            {RESUME_DATA.contacts.map(({ name, url }, index) => (
-              <Button
-                key={index}
-                title={name}
-                className="size-9"
-                variant="outline"
-                size="icon"
-                asChild
-              >
-                <a
-                  href={name === "Email" ? `mailto:${url}` : url}
-                  target="_blank"
-                >
-                  {ICON[name]}
-                </a>
-              </Button>
-            ))}
-          </div>
+      {/* ── Chat view ────────────────────────────────────────────── */}
+      {state.view === "chat" && (
+        <div className="animate-fade-in relative flex flex-1 flex-col overflow-hidden">
+          {/* top bar */}
+          <header className="shrink-0">
+            <TopMenu title={chatTitle} onBack={goBack} />
+          </header>
+
+          {/* messages */}
+          <main id="conteudo" className="flex min-h-0 flex-1 flex-col">
+            <ChatView messages={state.messages} onDone={markAssistantDone} />
+          </main>
+
+          {/* bottom input */}
+          <footer className="relative z-10 shrink-0 bg-bg px-4 pb-2 sm:px-6">
+            <div className="mx-auto max-w-3xl">
+              <InputBox
+                onCommand={dispatch}
+                disabled={state.isTyping}
+                placeholder="Escreva uma mensagem..."
+                compact
+              />
+              <div className="flex items-center justify-between gap-4 px-2 pt-2 text-xs text-text-muted">
+                <p className="pl-2">
+                  Esse site não utiliza IA, todas as informações são
+                  verdadeiras.
+                </p>
+                <ModelSelector />
+              </div>
+            </div>
+          </footer>
         </div>
-
-        <Avatar className="w-[124px] h-[124px] rounded-xl max-[460px]:absolute max-[460px]:top-6 max-[460px]:left-6 max-[460px]:w-9 max-[460px]:h-9 max-[460px]:rounded-md">
-          <AvatarImage src={RESUME_DATA.avatarUrl} />
-          <AvatarFallback className="rounded-xl">
-            {RESUME_DATA.initials}
-          </AvatarFallback>
-        </Avatar>
-      </section>
-
-      <section className="flex flex-col gap-3 items-start justify-between w-full max-w-xl">
-        <h2 className="text-lg font-semibold">About</h2>
-
-        <p className="text-pretty font-light text-sm text-muted-foreground tracking-tight text-justify">
-          {RESUME_DATA.summary}
-        </p>
-      </section>
-
-      <section className="flex flex-col gap-3 items-start justify-between w-full max-w-xl">
-        <h2 className="text-lg font-semibold">Work Experience</h2>
-
-        {RESUME_DATA.work.map((work, index) => (
-          <Card key={index} className="border-0 w-full shadow-none">
-            <CardHeader className="p-0 flex flex-col">
-              <div className="flex flex-col">
-                <div className="flex items-center justify-between gap-x-2 text-base">
-                  <div className="flex gap-2">
-                    <h3 className="inline-flex items-center justify-center gap-x-1 font-semibold leading-none">
-                      {work.role}
-                    </h3>
-
-                    {work.badge && (
-                      <Badge variant="outline" className="px-1 py-0 font-light">
-                        {work.badge}
-                      </Badge>
-                    )}
-                  </div>
-
-                  <span className="text-sm tabular-nums text-muted-foreground font-light">
-                    {work.date}
-                  </span>
-                </div>
-
-                <h4 className="text-sm font-light">{work.company}</h4>
-              </div>
-
-              <p className="text-xs text-muted-foreground text-justify">
-                {work.description}
-              </p>
-
-              <div className="flex gap-x-2 gap-y-1 flex-wrap">
-                {work.skills.map((skill, index) => (
-                  <span
-                    key={index}
-                    className="text-xs font-light text-muted-foreground"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </CardHeader>
-          </Card>
-        ))}
-      </section>
-
-      <section className="flex flex-col gap-3 items-start justify-between w-full max-w-xl">
-        <h2 className="text-lg font-semibold">Education</h2>
-
-        {RESUME_DATA.education.map((education, index) => (
-          <Card key={index} className="border-0 w-full shadow-none">
-            <CardHeader className="p-0 flex flex-col">
-              <div className="flex flex-col">
-                <div className="flex items-center justify-between gap-x-2 text-base">
-                  <h3 className="inline-flex items-center justify-center gap-x-1 font-semibold leading-none">
-                    {education.school}
-                  </h3>
-
-                  <span className="text-sm tabular-nums text-muted-foreground font-light">
-                    {education.date}
-                  </span>
-                </div>
-
-                <h4 className="text-sm font-light text-muted-foreground">
-                  {education.degree}
-                </h4>
-              </div>
-            </CardHeader>
-          </Card>
-        ))}
-      </section>
-    </main>
+      )}
+    </div>
   );
 }
