@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Newsreader } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const inter = Inter({
@@ -32,6 +33,11 @@ export default function RootLayout({
       className={`${inter.variable} ${newsreader.variable} h-full`}
     >
       <body className="h-full">{children}</body>
+      <Script
+        defer
+        src="https://cloud.umami.is/script.js"
+        data-website-id="baf624cf-39b3-42e9-83e6-5cb2717f3782"
+      />
     </html>
   );
 }
