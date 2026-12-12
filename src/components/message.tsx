@@ -41,7 +41,7 @@ export default function Message({ message, onDone }: MessageProps) {
   if (message.loading) {
     return (
       <div className="flex flex-col gap-7">
-        <p className="animate-pulse font-serif text-lg leading-[1.45] text-text-muted">
+        <p className="animate-pulse font-serif text-[17px] leading-[1.45] text-text-muted">
           Pensando...
         </p>
         <div className="pt-2">
