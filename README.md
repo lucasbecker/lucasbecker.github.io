@@ -66,6 +66,11 @@ O deploy é feito no **GitHub Pages** pelo workflow [`.github/workflows/deploy.y
 - `public/.nojekyll` evita o processamento do Jekyll.
 - Em *Settings → Pages* do repositório, a fonte deve estar como **GitHub Actions**.
 
+## Roadmap
+
+- [ ] Internacionalização (o currículo no gist já tem conteúdo em `pt` e `en`)
+- [ ] Funcionalidades dos botões abaixo das respostas: compartilhar, copiar, ouvir e curtir
+
 ## Convenções
 
 - Arquivos em **kebab-case** (`chat-view.tsx`, `use-chat.ts`).
