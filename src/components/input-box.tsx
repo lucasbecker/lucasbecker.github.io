@@ -46,15 +46,23 @@ export default function InputBox({
       setPhVisible(true);
       return;
     }
+    let timeout: ReturnType<typeof setTimeout> | undefined;
     const id = setInterval(() => {
       setPhVisible(false);
-      setTimeout(() => {
+      timeout = setTimeout(() => {
         setPhIndex((i) => (i + 1) % 2);
         setPhVisible(true);
       }, 600);
     }, 5000);
-    return () => clearInterval(id);
+    return () => {
+      clearInterval(id);
+      clearTimeout(timeout);
+    };
   }, [isEmpty]);
+
+  const textareaValue = menuOpen
+    ? `/${filter}`
+    : CURRICULO_PROMPT.slice(0, promptProgress);
 
   const filteredKeys = COMMAND_KEYS.filter((k) =>
     COMMANDS[k].label.toLowerCase().startsWith(filter.toLowerCase()),
@@ -73,13 +81,31 @@ export default function InputBox({
   }
 
   function handleChange(e: React.ChangeEvent<HTMLTextAreaElement>) {
-    if (e.target.value.startsWith("/")) {
-      setMenuOpen(true);
-      setFilter(e.target.value.slice(1));
-      setActiveIndex(0);
-    } else if (menuOpen) {
-      closeMenu();
+    const value = e.target.value;
+
+    if (menuOpen) {
+      if (value.startsWith("/")) {
+        setFilter(value.slice(1));
+        setActiveIndex(0);
+      } else {
+        closeMenu();
+      }
+      return;
     }
+
+    if (promptProgress === 0 && value.startsWith("/")) {
+      setMenuOpen(true);
+      setFilter(value.slice(1));
+      setActiveIndex(0);
+      return;
+    }
+
+    // Free text mode: progress follows the length delta, so soft keyboards
+    // (IME), paste and backspace work without relying on `event.key`.
+    const delta = value.length - textareaValue.length;
+    setPromptProgress((p) =>
+      Math.min(Math.max(p + delta, 0), CURRICULO_PROMPT.length),
+    );
   }
 
   function handleKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
@@ -125,27 +151,7 @@ export default function InputBox({
       return;
     }
 
-    if (e.key === "Backspace") {
-      e.preventDefault();
-      setPromptProgress((p) => Math.max(p - 1, 0));
-      return;
-    }
-
-    if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      e.preventDefault();
-      if (e.key === "/" && promptProgress === 0) {
-        setMenuOpen(true);
-        setFilter("");
-        setActiveIndex(0);
-      } else {
-        setPromptProgress((p) => Math.min(p + 1, CURRICULO_PROMPT.length));
-      }
-    }
   }
-
-  const textareaValue = menuOpen
-    ? `/${filter}`
-    : CURRICULO_PROMPT.slice(0, promptProgress);
   const PLACEHOLDERS = [placeholder, "Digite / para opções"];
 
   return (
