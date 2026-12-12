@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type KeyboardEvent } from "react";
 import { COMMANDS, type CommandKey } from "@/lib/content";
-import CommandMenu from "@/components/CommandMenu";
+import CommandMenu from "@/components/command-menu";
 import { AudioLinesIcon, MicIcon, PlusIcon } from "@/components/icons";
 
 interface InputBoxProps {

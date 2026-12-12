@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { useTypewriter } from "@/hooks/useTypewriter";
-import CircularText from "./CircularText";
+import { useTypewriter } from "@/hooks/use-typewriter";
+import CircularText from "./circular-text";
 
 interface StreamingMessageProps {
   text: string;

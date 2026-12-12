@@ -2,8 +2,8 @@
 
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import type { Message as MessageType } from "@/hooks/useChat";
-import StreamingMessage from "@/components/StreamingMessage";
+import type { Message as MessageType } from "@/hooks/use-chat";
+import StreamingMessage from "@/components/streaming-message";
 import {
   CopyIcon,
   PlayIcon,

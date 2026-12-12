@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { motion, useAnimation, useMotionValue } from "framer-motion";
-import "./CircularText.css";
+import "./circular-text.css";
 
 type HoverBehavior = "slowDown" | "speedUp" | "pause" | "goBonkers";
 

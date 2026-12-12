@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Message as MessageType } from "@/hooks/useChat";
-import Message from "@/components/Message";
+import type { Message as MessageType } from "@/hooks/use-chat";
+import Message from "@/components/message";
 
 interface ChatViewProps {
   messages: MessageType[];

@@ -1,12 +1,12 @@
 "use client";
 
-import Greeting from "@/components/Greeting";
-import CircularText from "@/components/CircularText";
-import InputBox from "@/components/InputBox";
-import ActionButtons from "@/components/ActionButtons";
-import ChatView from "@/components/ChatView";
-import TopMenu from "@/components/TopMenu";
-import { useChat } from "@/hooks/useChat";
+import Greeting from "@/components/greeting";
+import CircularText from "@/components/circular-text";
+import InputBox from "@/components/input-box";
+import ActionButtons from "@/components/action-buttons";
+import ChatView from "@/components/chat-view";
+import TopMenu from "@/components/top-menu";
+import { useChat } from "@/hooks/use-chat";
 
 // mx-auto mt-4 w-full flex-1 px-4 md:px-8 lg:mt-6 max-w-7xl h-full !mt-0 flex flex-col items-center gap-8 md:px-14 3xl:px-20 pt-[10vh] md:pt-[20vh] max-sm:!px-1 relative
 
