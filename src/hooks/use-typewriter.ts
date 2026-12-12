@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 
 const WORDS_PER_SECOND = 12;
 const INTERVAL_MS = 1000 / WORDS_PER_SECOND;
+// Textos longos aceleram para não passar deste tempo total.
+const MAX_DURATION_MS = 25_000;
 
 // Splits keeping whitespace (including newlines) so markdown structure is
 // preserved; `ends[n - 1]` is the token index where the n-th word ends.
@@ -32,11 +34,12 @@ export function useTypewriter(text: string, active: boolean) {
     const total = tokenize(text).ends.length;
     let count = 0;
 
+    const interval = Math.min(INTERVAL_MS, MAX_DURATION_MS / Math.max(total, 1));
     const id = setInterval(() => {
       count++;
       setProgress({ text, count });
       if (count >= total) clearInterval(id);
-    }, INTERVAL_MS);
+    }, interval);
 
     return () => clearInterval(id);
   }, [text, active]);

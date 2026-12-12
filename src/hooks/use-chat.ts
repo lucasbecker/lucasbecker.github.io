@@ -1,13 +1,14 @@
 "use client";
 
-import { useState, useCallback, useRef } from "react";
-import { COMMANDS, type CommandKey } from "@/lib/content";
+import { useState, useCallback, useEffect, useRef } from "react";
+import { COMMANDS, ERROR_RESPONSE, type CommandKey } from "@/lib/content";
+import { fetchResume } from "@/lib/resume";
 
 export type View = "landing" | "chat";
 
 export type Message =
   | { role: "user"; text: string }
-  | { role: "assistant"; text: string; done: boolean };
+  | { role: "assistant"; text: string; done: boolean; loading?: boolean };
 
 interface ChatState {
   view: View;
@@ -23,6 +24,12 @@ export function useChat() {
   });
 
   const isTypingRef = useRef(false);
+  const requestIdRef = useRef(0);
+
+  // Pré-carrega o currículo para a primeira resposta aparecer sem espera.
+  useEffect(() => {
+    fetchResume().catch(() => {});
+  }, []);
 
   const dispatch = useCallback((key: CommandKey) => {
     if (isTypingRef.current) return;
@@ -37,9 +44,26 @@ export function useChat() {
       messages: [
         ...s.messages,
         { role: "user", text: cmd.prompt },
-        { role: "assistant", text: cmd.response, done: false },
+        { role: "assistant", text: "", done: false, loading: true },
       ],
     }));
+
+    const requestId = ++requestIdRef.current;
+    cmd
+      .respond()
+      .catch(() => ERROR_RESPONSE)
+      .then((text) => {
+        // Ignora respostas de uma conversa que já foi encerrada.
+        if (requestId !== requestIdRef.current) return;
+        setState((s) => ({
+          ...s,
+          messages: s.messages.map((m, i) =>
+            i === s.messages.length - 1 && m.role === "assistant"
+              ? { ...m, text, loading: false }
+              : m,
+          ) as Message[],
+        }));
+      });
   }, []);
 
   const markAssistantDone = useCallback(() => {
@@ -56,6 +80,7 @@ export function useChat() {
 
   const goBack = useCallback(() => {
     isTypingRef.current = false;
+    requestIdRef.current++;
     setState({ view: "landing", messages: [], isTyping: false });
   }, []);
 

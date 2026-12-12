@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { Message as MessageType } from "@/hooks/use-chat";
 import StreamingMessage from "@/components/streaming-message";
+import CircularText from "@/components/circular-text";
 import {
   CopyIcon,
   PlayIcon,
@@ -33,6 +34,14 @@ export default function Message({ message, onDone }: MessageProps) {
         >
           {message.text}
         </div>
+      </div>
+    );
+  }
+
+  if (message.loading) {
+    return (
+      <div className="pt-2">
+        <CircularText text="LCS*BCKR*" onHover="goBonkers" spinDuration={2} />
       </div>
     );
   }
