@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const WORDS_PER_SECOND = 12;
 const INTERVAL_MS = 1000 / WORDS_PER_SECOND;
@@ -38,7 +38,7 @@ export function useTypewriter(text: string, active: boolean, speed = 1) {
     const state = countRef.current;
 
     const id = setInterval(() => {
-      state.count++;
+      state.count = Math.min(state.count + 1, total);
       setProgress({ text, count: state.count });
       if (state.count >= total) clearInterval(id);
     }, INTERVAL_MS / speed);
@@ -46,11 +46,18 @@ export function useTypewriter(text: string, active: boolean, speed = 1) {
     return () => clearInterval(id);
   }, [text, active, speed]);
 
+  // Mostra o texto inteiro de imediato.
+  const skip = useCallback(() => {
+    const total = tokenize(text).ends.length;
+    countRef.current = { text, count: total };
+    setProgress({ text, count: total });
+  }, [text]);
+
   const { tokens, ends } = tokenize(text);
   const count = active && progress.text === text ? progress.count : 0;
   const shown =
     count === 0 ? "" : tokens.slice(0, ends[count - 1] + 1).join("");
   const done = active && count >= ends.length;
 
-  return { displayed: done ? shown : closeOpenBold(shown), done };
+  return { displayed: done ? shown : closeOpenBold(shown), done, skip };
 }

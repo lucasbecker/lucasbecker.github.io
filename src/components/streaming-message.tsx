@@ -6,8 +6,8 @@ import remarkGfm from "remark-gfm";
 import { useTypewriter } from "@/hooks/use-typewriter";
 import CircularText from "./circular-text";
 
-// Passar o mouse no spinner acelera a digitação.
-const HOVER_SPEED = 5;
+// Passar o mouse no spinner acelera a digitação; clicar mostra tudo.
+const HOVER_SPEED = 3;
 
 interface StreamingMessageProps {
   text: string;
@@ -19,7 +19,11 @@ export default function StreamingMessage({
   onDone,
 }: StreamingMessageProps) {
   const [fast, setFast] = useState(false);
-  const { displayed, done } = useTypewriter(text, true, fast ? HOVER_SPEED : 1);
+  const { displayed, done, skip } = useTypewriter(
+    text,
+    true,
+    fast ? HOVER_SPEED : 1,
+  );
   const calledDone = useRef(false);
 
   useEffect(() => {
@@ -44,6 +48,7 @@ export default function StreamingMessage({
             onHover="goBonkers"
             spinDuration={2}
             onHoverChange={setFast}
+            onClick={skip}
           />
         </div>
       )}

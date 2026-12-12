@@ -11,6 +11,7 @@ interface CircularTextProps {
   onHover?: HoverBehavior;
   className?: string;
   onHoverChange?: (hovering: boolean) => void;
+  onClick?: () => void;
 }
 
 function getRotationTransition(duration: number, from: number, loop = true) {
@@ -37,6 +38,7 @@ export default function CircularText({
   onHover = "speedUp",
   className = "",
   onHoverChange,
+  onClick,
 }: CircularTextProps) {
   const letters = Array.from(text);
   const controls = useAnimation();
@@ -101,6 +103,7 @@ export default function CircularText({
       animate={controls}
       onMouseEnter={handleHoverStart}
       onMouseLeave={handleHoverEnd}
+      onClick={onClick}
     >
       {letters.map((letter, i) => {
         const rotationDeg = (360 / letters.length) * i;
