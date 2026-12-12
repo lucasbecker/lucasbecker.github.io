@@ -77,3 +77,23 @@ export const FolderIcon = icon(
 export const MailIcon = icon(
   '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
 );
+
+export const SidebarIcon = icon(
+  '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/>',
+);
+
+export const EllipsisIcon = icon(
+  '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+);
+
+export const GhostIcon = icon(
+  '<path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/>',
+);
+
+export const ArrowDownIcon = icon(
+  '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+);
+
+export const ArrowUpIcon = icon(
+  '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+);

@@ -1,17 +1,15 @@
 "use client";
 
-import { ChevronDownIcon } from "@/components/icons";
-
 export default function ModelSelector() {
   return (
     <button
       type="button"
-      className="btn-ghost-pill btn-ghost-pill-sm shrink-0"
       aria-label="Selecionar modelo"
+      className="flex shrink-0 cursor-not-allowed items-center gap-1.5 rounded-md px-1.5 py-1 text-xs transition-colors hover:bg-surface"
+      tabIndex={-1}
     >
-      <span>Sonnet 4.6</span>
-      <span style={{ opacity: 0.55 }}>Médio</span>
-      <ChevronDownIcon size={13} />
+      <span className="font-medium text-text">Opus 5.5</span>
+      <span className="text-text-muted">Alto</span>
     </button>
   );
 }

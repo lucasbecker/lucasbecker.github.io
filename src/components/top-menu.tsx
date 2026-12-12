@@ -9,19 +9,20 @@ interface TopMenuProps {
 
 export default function TopMenu({ onBack, title }: TopMenuProps) {
   return (
-    <div className="flex h-12 items-center gap-3 px-5">
+    <div className="flex h-11 items-center gap-2 border-b border-divider px-4">
       <button
         type="button"
         onClick={onBack}
-        className="flex min-w-0 cursor-pointer items-center gap-2 rounded-md py-1 pr-2 text-sm font-semibold text-text transition-colors hover:text-text-soft"
+        aria-label="Voltar"
+        className="flex size-8 cursor-pointer items-center justify-center rounded-md text-text transition-colors hover:bg-surface"
         title="Voltar"
       >
-        <ArrowLeftIcon size={14} />
+        <ArrowLeftIcon size={16} />
       </button>
 
       <button
         type="button"
-        className="flex cursor-not-allowed min-w-0 items-center gap-2 rounded-md py-1 pr-2 text-sm font-semibold text-text transition-colors hover:text-text-soft"
+        className="flex min-w-0 cursor-not-allowed items-center rounded-md px-1 py-1 text-sm font-medium text-text transition-colors hover:text-text-soft"
         title={title}
       >
         <span className="truncate">{title}</span>
@@ -29,7 +30,7 @@ export default function TopMenu({ onBack, title }: TopMenuProps) {
 
       <button
         type="button"
-        className="ml-auto cursor-not-allowed rounded-[7px] bg-[#2e2e2e] px-3.5 py-1.5 text-sm font-semibold text-text transition-colors hover:bg-[#363636]"
+        className="ml-auto cursor-not-allowed rounded-md px-2.5 py-1.5 text-sm font-medium text-text transition-colors hover:bg-surface"
       >
         Compartilhar
       </button>

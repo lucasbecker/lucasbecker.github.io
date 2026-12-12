@@ -6,6 +6,8 @@ import InputBox from "@/components/input-box";
 import ActionButtons from "@/components/action-buttons";
 import ChatView from "@/components/chat-view";
 import TopMenu from "@/components/top-menu";
+import ModelSelector from "@/components/model-selector";
+import { GhostIcon, SidebarIcon } from "@/components/icons";
 import { useChat } from "@/hooks/use-chat";
 
 export default function Home() {
@@ -18,8 +20,18 @@ export default function Home() {
     <div className="flex h-full flex-col overflow-hidden bg-bg">
       {/* ── Landing view ─────────────────────────────────────────── */}
       {state.view === "landing" && (
-        <main className="animate-view-in mx-auto max-w-7xl w-full flex flex-1 flex-col items-center gap-8 px-4 pt-[22vh] md:pt-[30vh]">
-          <div className="flex w-full max-w-169 flex-col gap-8">
+        <header className="flex h-11 shrink-0 items-center justify-between px-4">
+          <span className="flex size-8 cursor-not-allowed items-center justify-center text-text">
+            <SidebarIcon size={18} />
+          </span>
+          <span className="flex size-8 cursor-not-allowed items-center justify-center text-text">
+            <GhostIcon size={18} />
+          </span>
+        </header>
+      )}
+      {state.view === "landing" && (
+        <main className="animate-view-in mx-auto max-w-7xl w-full flex flex-1 flex-col items-center gap-8 px-4 pt-[18vh] md:pt-[26vh]">
+          <div className="flex w-full max-w-164 flex-col gap-8">
             {/* CircularText + greeting */}
             <div className="flex items-center justify-center gap-3 flex-wrap">
               <CircularText
@@ -55,16 +67,20 @@ export default function Home() {
 
           {/* bottom input */}
           <div className="relative z-10 shrink-0 bg-bg px-4 pb-2 sm:px-6">
-            <div className="mx-auto max-w-189">
+            <div className="mx-auto max-w-3xl">
               <InputBox
                 onCommand={dispatch}
                 disabled={state.isTyping}
                 placeholder="Escreva uma mensagem..."
                 compact
               />
-              <p className="pt-2 text-center text-xs text-text-muted">
-                Esse site não utiliza IA, todas as informações são verdadeiras.
-              </p>
+              <div className="flex items-center justify-between gap-4 px-2 pt-2 text-xs text-text-muted">
+                <p className="pl-2">
+                  Esse site não utiliza IA, todas as informações são
+                  verdadeiras.
+                </p>
+                <ModelSelector />
+              </div>
             </div>
           </div>
         </div>
