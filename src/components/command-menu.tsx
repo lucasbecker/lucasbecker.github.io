@@ -42,9 +42,9 @@ export default function CommandMenu({
       ref={menuRef}
       role="listbox"
       aria-label="Opções disponíveis"
-      className="absolute bottom-[80%] z-20 left-1 mb-2 overflow-hidden rounded-xl"
+      className="absolute bottom-full z-20 left-1 mb-2 overflow-hidden rounded-xl"
       style={{
-        background: "#212120",
+        background: "var(--color-surface)",
         border: "1px solid var(--color-border)",
         boxShadow:
           "0 8px 24px rgba(0,0,0,0.32), 0 2px 6px rgba(0,0,0,0.19)" /* --cds-shadow-popover */,
@@ -68,7 +68,7 @@ export default function CommandMenu({
               role="option"
               aria-selected={isActive}
               onClick={() => onSelect(key)}
-              className="flex cursor-pointer items-center gap-2 py-1.5 px-2.5 rounded-lg transition-colors duration-100 bg-[#212120] hover:bg-[#313130]"
+              className={`flex cursor-pointer items-center gap-2 py-1.5 px-2.5 rounded-lg transition-colors duration-100 hover:bg-surface-hover ${isActive ? "bg-surface-hover" : ""}`}
             >
               <span
                 className="size-5 flex items-center justify-center "

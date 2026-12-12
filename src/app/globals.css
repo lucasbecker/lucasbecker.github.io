@@ -1,15 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #151515;
-  --color-surface: #20201f;
-  --color-border: rgba(255, 255, 255, 0.09);
-  --color-text: #f0efec;
-  --color-text-soft: #d8cfba;
-  --color-text-muted: #aaa69d;
+  --color-bg: #191919;
+  --color-surface: #303030;
+  --color-surface-hover: #3b3b3b;
+  --color-border: #404040;
+  --color-divider: #353535;
+  --color-text: #efefef;
+  --color-text-soft: #efefef;
+  --color-text-muted: #9c9c9c;
   --color-accent: #e06f45;
   --color-accent-dark: #c95f3d;
-  --color-user-bubble: #212121;
+  --color-user-bubble: #252525;
+  --color-chip: #111111;
+  --color-link: #6aabf1;
 
   /* ── Tipografia ─────────────────────────────────────────────── */
   --font-serif: var(--font-newsreader), "Lora", Georgia, serif;
@@ -63,7 +67,7 @@ body {
 
 .btn-ghost-pill:hover,
 .btn-ghost-pill:focus-visible {
-  background-color: #3b3b38;
+  background-color: var(--color-surface-hover);
   color: var(--color-text);
 }
 
@@ -263,7 +267,7 @@ body {
 .chat-scroll {
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: #77756e transparent;
+  scrollbar-color: #6b6b6b transparent;
 }
 
 .chat-scroll::-webkit-scrollbar {
@@ -273,7 +277,7 @@ body {
   background: transparent;
 }
 .chat-scroll::-webkit-scrollbar-thumb {
-  background-color: #77756e;
+  background-color: #6b6b6b;
   border: 2px solid var(--color-bg);
   border-radius: 999px;
 }

@@ -93,7 +93,7 @@ function MessageButton({ children }: PropsWithChildren) {
     <button
       type="button"
       aria-label="Gerar novamente"
-      className="size-6 flex items-center justify-center rounded-md hover:bg-[#262626] hover:text-text cursor-pointer transition-colors"
+      className="size-6 flex items-center justify-center rounded-md hover:bg-user-bubble hover:text-text cursor-pointer transition-colors"
     >
       {children}
     </button>
