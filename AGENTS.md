@@ -25,7 +25,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - `src/app` — layout, página e estilos globais
 - `src/components` — componentes de UI (`icons/` para SVGs)
 - `src/hooks` — hooks (`use-chat`, `use-typewriter`)
-- `src/lib` — conteúdo (`content.ts`, onde ficam os comandos e respostas) e utilitários
+- `src/lib` — `content.ts` (comandos e textos humanizados), `resume.ts` (busca do currículo no gist via fetch, tipos e formatadores) e utilitários
 
 ## Deploy
 

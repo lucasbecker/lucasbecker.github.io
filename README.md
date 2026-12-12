@@ -47,13 +47,16 @@ src/
 │   ├── use-chat.ts         # Estado do chat (landing/chat, mensagens, digitação)
 │   └── use-typewriter.ts   # Efeito de digitação palavra a palavra
 └── lib/
-    ├── content.ts          # Comandos e respostas em Markdown
+    ├── content.ts          # Comandos e textos humanizados das respostas
+    ├── resume.ts           # Busca do currículo no gist, tipos e formatadores
     └── greeting.ts         # Saudação conforme o horário
 ```
 
 ## Editando o conteúdo
 
-Os comandos, prompts e respostas ficam em [`src/lib/content.ts`](src/lib/content.ts), no objeto `COMMANDS`. Para alterar currículo, projetos ou contatos, edite o campo `response` (Markdown) do comando correspondente.
+Os dados do currículo e dos contatos vêm de um [gist](https://gist.github.com/lucasbecker/c39601803eb0902803933b68b12a1d3c) (`resume.json`), buscado via HTTP no navegador a cada visita, sempre na revisão mais recente. Para atualizar experiência, skills, certificações ou contatos, edite o gist: não é preciso novo deploy (o cache do GitHub leva até ~5 min).
+
+A parte "humanizada" (introduções, títulos, emojis) fica em [`src/lib/content.ts`](src/lib/content.ts), no objeto `COMMANDS`. A busca, os tipos e a formatação em Markdown ficam em [`src/lib/resume.ts`](src/lib/resume.ts). Se o gist estiver indisponível, o chat mostra uma mensagem de erro amigável.
 
 ## Deploy
 
