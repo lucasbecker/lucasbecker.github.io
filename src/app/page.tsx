@@ -54,8 +54,8 @@ export default function Home() {
           <ChatView messages={state.messages} onDone={markAssistantDone} />
 
           {/* bottom input */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-2 sm:px-6 bg-bg">
-            <div className="pointer-events-auto mx-auto max-w-189">
+          <div className="relative z-10 shrink-0 bg-bg px-4 pb-2 sm:px-6">
+            <div className="mx-auto max-w-189">
               <InputBox
                 onCommand={dispatch}
                 disabled={state.isTyping}

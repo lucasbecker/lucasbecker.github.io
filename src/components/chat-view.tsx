@@ -32,7 +32,7 @@ export default function ChatView({ messages, onDone }: ChatViewProps) {
 
   return (
     <div className="chat-scroll flex-1 px-4 pt-1 sm:px-6">
-      <div ref={contentRef} className="mx-auto flex max-w-179.5 flex-col gap-7 pb-48 pt-0">
+      <div ref={contentRef} className="mx-auto flex max-w-179.5 flex-col gap-7 pb-8 pt-0">
         {messages.map((msg, i) => (
           <Message
             key={i}
