@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lucas Becker — Portfólio
 
-## Getting Started
+Portfólio pessoal de **Lucas Becker Felisberto**, desenvolvedor Full Stack especialista em Front-End.
 
-First, run the development server:
+A interface imita um chat com IA: na tela inicial há uma saudação, uma caixa de entrada e atalhos. Ao escolher um comando (`/curriculo`, `/projetos`, `/contatos`), a resposta é exibida com efeito de digitação, em Markdown.
+
+## Stack
+
+- [Next.js](https://nextjs.org) 16 (App Router, React Compiler, exportação estática)
+- [React](https://react.dev) 19 e TypeScript
+- [Tailwind CSS](https://tailwindcss.com) 4
+- [Framer Motion](https://www.framer.com/motion/)
+- [react-markdown](https://github.com/remarkjs/react-markdown) + remark-gfm
+- Fontes Inter e Newsreader via `next/font`
+
+## Pré-requisitos
+
+- Node.js 20.9 ou superior (o CI usa Node 24)
+- npm
+
+## Como rodar
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script          | Descrição                                  |
+| --------------- | ------------------------------------------ |
+| `npm run dev`   | Servidor de desenvolvimento                |
+| `npm run build` | Build de produção (gera a pasta `out/`)    |
+| `npm run lint`  | Verificação com ESLint                     |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Estrutura
 
-## Learn More
+```
+src/
+├── app/
+│   ├── layout.tsx          # Layout raiz, fontes e metadata
+│   ├── page.tsx            # Tela inicial e visão de chat
+│   └── globals.css         # Estilos globais e tokens do Tailwind
+├── components/             # Componentes de UI
+│   └── icons/              # Ícones SVG
+├── hooks/
+│   ├── use-chat.ts         # Estado do chat (landing/chat, mensagens, digitação)
+│   └── use-typewriter.ts   # Efeito de digitação palavra a palavra
+└── lib/
+    ├── content.ts          # Comandos e respostas em Markdown
+    └── greeting.ts         # Saudação conforme o horário
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Editando o conteúdo
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Os comandos, prompts e respostas ficam em [`src/lib/content.ts`](src/lib/content.ts), no objeto `COMMANDS`. Para alterar currículo, projetos ou contatos, edite o campo `response` (Markdown) do comando correspondente.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy
 
-## Deploy on Vercel
+O deploy é feito no **GitHub Pages** pelo workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), a cada push na `main` (ou manualmente via `workflow_dispatch`).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `next.config.ts` usa `output: "export"`, `trailingSlash: true` e `images.unoptimized`.
+- `public/.nojekyll` evita o processamento do Jekyll.
+- Em *Settings → Pages* do repositório, a fonte deve estar como **GitHub Actions**.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Convenções
+
+- Arquivos em **kebab-case** (`chat-view.tsx`, `use-chat.ts`).
+- Commits semânticos: `feat | fix | chore | docs | refactor: título`.
