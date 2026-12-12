@@ -95,10 +95,9 @@ export function formatExperience(experience: Experience[]): string {
     .map((job) => {
       const meta = [job.period, job.modality, job.note]
         .filter(Boolean)
-        .join(" · ");
-      const details = `${job.company} · *${meta}*`;
+        .join(" | ");
       const highlights = job.highlights.map((h) => `- ${h}`).join("\n");
-      return `**${job.role}**\n${details}\n\n${highlights}`;
+      return `**${job.role}** | ${job.company}\n*${meta}*\n\n${highlights}`;
     })
     .join("\n\n");
 }
