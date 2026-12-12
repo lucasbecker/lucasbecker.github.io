@@ -37,6 +37,13 @@ export function useTypewriter(text: string, active: boolean, speed = 1) {
     if (countRef.current.text !== text) countRef.current = { text, count: 0 };
     const state = countRef.current;
 
+    // Com movimento reduzido, mostra o texto inteiro de uma vez.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      state.count = total;
+      const timeout = setTimeout(() => setProgress({ text, count: total }), 0);
+      return () => clearTimeout(timeout);
+    }
+
     const id = setInterval(() => {
       state.count = Math.min(state.count + 1, total);
       setProgress({ text, count: state.count });

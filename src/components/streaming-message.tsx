@@ -37,7 +37,10 @@ export default function StreamingMessage({
     <div className="flex flex-col gap-7">
       {/* Altura mínima de uma linha: evita o spinner pular quando o
           "Pensando..." dá lugar ao texto. */}
-      <div className={`md-content min-h-[1.45em] ${!done ? "streaming" : ""}`}>
+      <div
+        aria-hidden={!done}
+        className={`md-content min-h-[1.45em] ${!done ? "streaming" : ""}`}
+      >
         {displayed && (
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{displayed}</ReactMarkdown>
         )}

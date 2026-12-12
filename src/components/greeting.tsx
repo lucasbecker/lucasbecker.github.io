@@ -16,7 +16,7 @@ export default function Greeting() {
   }, []);
 
   return (
-    <h1
+    <p
       style={{
         fontFamily: "var(--font-serif)",
         color: "var(--color-text)",
@@ -35,6 +35,6 @@ export default function Greeting() {
         /* reserve space before hydration */
         <span className="invisible">Olá, visitante!</span>
       )}
-    </h1>
+    </p>
   );
 }

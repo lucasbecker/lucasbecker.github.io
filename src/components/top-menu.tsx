@@ -20,16 +20,17 @@ export default function TopMenu({ onBack, title }: TopMenuProps) {
         <ArrowLeftIcon size={16} />
       </button>
 
-      <button
-        type="button"
-        className="flex min-w-0 cursor-not-allowed items-center rounded-md px-1 py-1 text-sm font-medium text-text transition-colors hover:text-text-soft"
+      <h1
+        className="min-w-0 truncate px-1 py-1 text-sm font-medium text-text"
         title={title}
       >
-        <span className="truncate">{title}</span>
-      </button>
+        {title}
+      </h1>
 
       <button
         type="button"
+        disabled
+        tabIndex={-1}
         className="ml-auto cursor-not-allowed rounded-md px-2.5 py-1.5 text-sm font-medium text-text transition-colors hover:bg-surface"
       >
         Compartilhar

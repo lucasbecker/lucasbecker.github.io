@@ -21,16 +21,31 @@ export default function Home() {
       {/* ── Landing view ─────────────────────────────────────────── */}
       {state.view === "landing" && (
         <header className="flex h-11 shrink-0 items-center justify-between px-4">
-          <span className="flex size-8 cursor-not-allowed items-center justify-center text-text">
+          <span
+            aria-hidden="true"
+            className="flex size-8 cursor-not-allowed items-center justify-center text-text"
+          >
             <SidebarIcon size={18} />
           </span>
-          <span className="flex size-8 cursor-not-allowed items-center justify-center text-text">
+          <span
+            aria-hidden="true"
+            className="flex size-8 cursor-not-allowed items-center justify-center text-text"
+          >
             <GhostIcon size={18} />
           </span>
         </header>
       )}
       {state.view === "landing" && (
-        <main className="animate-view-in mx-auto max-w-7xl w-full flex flex-1 flex-col items-center gap-8 px-4 pt-[18vh] md:pt-[26vh]">
+        <main
+          id="conteudo"
+          className="animate-view-in mx-auto max-w-7xl w-full flex flex-1 flex-col items-center gap-8 px-4 pt-[18vh] md:pt-[26vh]"
+        >
+          <h1 className="sr-only">Lucas Becker Felisberto - Desenvolvedor Full Stack</h1>
+          <p className="sr-only">
+            Portfólio de Lucas Becker Felisberto, desenvolvedor de software
+            Full Stack especialista em Front-End. Use as ações rápidas ou digite
+            / para ver currículo, projetos e contatos.
+          </p>
           <div className="flex w-full max-w-164 flex-col gap-8">
             {/* CircularText + greeting */}
             <div className="flex items-center justify-center gap-3 flex-wrap">
@@ -58,15 +73,17 @@ export default function Home() {
       {state.view === "chat" && (
         <div className="animate-fade-in relative flex flex-1 flex-col overflow-hidden">
           {/* top bar */}
-          <div className="shrink-0">
+          <header className="shrink-0">
             <TopMenu title={chatTitle} onBack={goBack} />
-          </div>
+          </header>
 
           {/* messages */}
-          <ChatView messages={state.messages} onDone={markAssistantDone} />
+          <main id="conteudo" className="flex min-h-0 flex-1 flex-col">
+            <ChatView messages={state.messages} onDone={markAssistantDone} />
+          </main>
 
           {/* bottom input */}
-          <div className="relative z-10 shrink-0 bg-bg px-4 pb-2 sm:px-6">
+          <footer className="relative z-10 shrink-0 bg-bg px-4 pb-2 sm:px-6">
             <div className="mx-auto max-w-3xl">
               <InputBox
                 onCommand={dispatch}
@@ -82,7 +99,7 @@ export default function Home() {
                 <ModelSelector />
               </div>
             </div>
-          </div>
+          </footer>
         </div>
       )}
     </div>

@@ -13,6 +13,8 @@ interface ChatViewProps {
 // Distância (px) do fim a partir da qual o usuário é considerado "longe do fim".
 const BOTTOM_THRESHOLD = 80;
 
+const noop = () => {};
+
 export default function ChatView({ messages, onDone }: ChatViewProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -60,6 +62,10 @@ export default function ChatView({ messages, onDone }: ChatViewProps) {
       >
         <div
           ref={contentRef}
+          role="log"
+          aria-label="Conversa"
+          aria-live="polite"
+          aria-busy={streaming}
           className="mx-auto flex max-w-184 flex-col gap-7 py-0"
         >
           {messages.map((msg, i) => (
@@ -69,7 +75,7 @@ export default function ChatView({ messages, onDone }: ChatViewProps) {
               onDone={
                 i === messages.length - 1 && msg.role === "assistant"
                   ? onDone
-                  : () => {}
+                  : noop
               }
             />
           ))}

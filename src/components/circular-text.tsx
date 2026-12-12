@@ -115,6 +115,19 @@ export default function CircularText({
 
   return (
     <motion.div
+      {...(onClick
+        ? {
+            role: "button",
+            tabIndex: 0,
+            "aria-label": "Mostrar resposta completa",
+            onKeyDown: (e: React.KeyboardEvent) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                handleClick();
+              }
+            },
+          }
+        : { "aria-hidden": true })}
       className={`relative size-12 cursor-pointer rounded-full text-center font-black text-accent ${className}`}
       style={{ rotate: rotation }}
       initial={{ rotate: 0 }}

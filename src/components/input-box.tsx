@@ -172,6 +172,10 @@ export default function InputBox({
   const iconButton =
     "size-7 cursor-not-allowed flex items-center justify-center rounded-lg text-white transition-colors duration-150 hover:bg-surface-hover";
 
+  // O textarea não tem outline próprio: o anel de foco vai no contêiner.
+  const focusRing =
+    "has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-offset-2 has-[textarea:focus-visible]:outline-accent";
+
   const fieldPad = compact ? "px-1.5 py-0.5" : "p-1.5";
   const fieldText = "text-[15px]";
 
@@ -179,8 +183,18 @@ export default function InputBox({
     <div className="relative flex-1">
       <textarea
         aria-label="Campo de entrada: pressione / para ver opções ou escreva uma mensagem"
-        tabIndex={disabled ? -1 : 0}
-        disabled={disabled}
+        role="combobox"
+        aria-haspopup="listbox"
+        aria-autocomplete="list"
+        aria-expanded={menuOpen}
+        aria-controls={menuOpen ? "command-menu" : undefined}
+        aria-activedescendant={
+          menuOpen && filteredKeys[activeIndex]
+            ? `command-option-${filteredKeys[activeIndex]}`
+            : undefined
+        }
+        aria-disabled={disabled}
+        readOnly={disabled}
         value={textareaValue}
         onChange={handleChange}
         onKeyDown={handleKeyDown}
@@ -210,6 +224,7 @@ export default function InputBox({
       aria-label="Anexar"
       className={iconButton}
       tabIndex={-1}
+      disabled
     >
       <PlusIcon size={20} />
     </button>
@@ -221,6 +236,7 @@ export default function InputBox({
       aria-label="Usar microfone"
       className={`${iconButton} w-auto`}
       tabIndex={-1}
+      disabled
     >
       <MicIcon size={20} />
       <ChevronDownIcon size={10} className="text-text-muted" />
@@ -233,6 +249,7 @@ export default function InputBox({
       aria-label="Modo de voz"
       className={iconButton}
       tabIndex={-1}
+      disabled
     >
       <AudioLinesIcon size={20} />
     </button>
@@ -280,13 +297,13 @@ export default function InputBox({
       )}
 
       {compact ? (
-        <div className="relative z-10 flex items-center gap-1 rounded-[14px] min-h-11 border border-border bg-surface p-1.5">
+        <div className={`relative z-10 flex items-center gap-1 rounded-[14px] min-h-11 border border-border bg-surface p-1.5 ${focusRing}`}>
           {plusButton}
           {field}
           <div className="flex items-center gap-1">{actions}</div>
         </div>
       ) : (
-        <div className="relative z-10 flex min-h-25.5 flex-col justify-between rounded-2xl border border-border bg-surface px-2 py-1.5">
+        <div className={`relative z-10 flex min-h-25.5 flex-col justify-between rounded-2xl border border-border bg-surface px-2 py-1.5 ${focusRing}`}>
           {field}
 
           <div className="flex items-center justify-between gap-4">
@@ -298,6 +315,7 @@ export default function InputBox({
                 aria-label="Selecionar modelo"
                 className="flex h-7 cursor-not-allowed items-center gap-1.5 rounded-md px-2.5 text-[13px] text-white transition-colors hover:bg-surface-hover hover:text-text"
                 tabIndex={-1}
+                disabled
               >
                 <span className="text-nowrap">Opus 5.5</span>
                 <span className="text-text-muted">Alto</span>

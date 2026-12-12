@@ -1,4 +1,4 @@
-# Lucas Becker — Portfólio
+# Lucas Becker Felisberto — Portfólio
 
 Portfólio pessoal de **Lucas Becker Felisberto**, desenvolvedor Full Stack especialista em Front-End.
 

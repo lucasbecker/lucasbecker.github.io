@@ -310,3 +310,36 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ─── Skip link ─────────────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  border-radius: 8px;
+  background: var(--color-surface);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-text);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ─── Command menu ──────────────────────────────────────────────── */
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-menu-in {
+  animation: menuIn 0.15s ease-out;
+}

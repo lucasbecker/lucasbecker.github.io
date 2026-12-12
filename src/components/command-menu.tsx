@@ -42,21 +42,15 @@ export default function CommandMenu({
       ref={menuRef}
       role="listbox"
       aria-label="Opções disponíveis"
-      className="absolute bottom-full z-20 left-1 mb-2 overflow-hidden rounded-xl"
+      id="command-menu"
+      className="animate-menu-in absolute bottom-full z-20 left-1 mb-2 overflow-hidden rounded-xl"
       style={{
         background: "var(--color-surface)",
         border: "1px solid var(--color-border)",
         boxShadow:
           "0 8px 24px rgba(0,0,0,0.32), 0 2px 6px rgba(0,0,0,0.19)" /* --cds-shadow-popover */,
-        animation: "menuIn 0.15s ease-out",
       }}
     >
-      <style>{`
-        @keyframes menuIn {
-          from { opacity: 0; transform: scale(0.97) translateY(4px); }
-          to   { opacity: 1; transform: scale(1) translateY(0); }
-        }
-      `}</style>
       <ul className="p-1">
         {keys.map((key, i) => {
           const cmd = COMMANDS[key];
@@ -64,6 +58,7 @@ export default function CommandMenu({
           return (
             <li
               key={key}
+              id={`command-option-${key}`}
               data-index={i}
               role="option"
               aria-selected={isActive}

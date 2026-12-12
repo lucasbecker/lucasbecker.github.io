@@ -12,7 +12,7 @@ import {
   ThumbsDownIcon,
   ThumbsUpIcon,
 } from "@/components/icons";
-import { PropsWithChildren } from "react";
+import type { ComponentProps, PropsWithChildren } from "react";
 
 interface MessageProps {
   message: MessageType;
@@ -41,7 +41,7 @@ export default function Message({ message, onDone }: MessageProps) {
   if (message.loading) {
     return (
       <div className="flex flex-col gap-7">
-        <p className="animate-pulse font-serif text-[17px] leading-[1.45] text-text-muted">
+        <p role="status" className="animate-pulse font-serif text-[17px] leading-[1.45] text-text-muted">
           Pensando...
         </p>
         <div className="pt-2">
@@ -62,25 +62,28 @@ export default function Message({ message, onDone }: MessageProps) {
   return (
     <div className="flex flex-col gap-4">
       <div className="md-content">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+        <ReactMarkdown
+          remarkPlugins={[remarkGfm]}
+          components={{ a: ExternalLink }}
+        >
           {message.text}
         </ReactMarkdown>
       </div>
 
       <div className="flex items-center gap-3 text-text-muted">
-        <MessageButton>
+        <MessageButton label="Copiar">
           <CopyIcon size={16} />
         </MessageButton>
-        <MessageButton>
+        <MessageButton label="Ouvir">
           <PlayIcon size={16} />
         </MessageButton>
-        <MessageButton>
+        <MessageButton label="Gostei">
           <ThumbsUpIcon size={16} />
         </MessageButton>
-        <MessageButton>
+        <MessageButton label="Não gostei">
           <ThumbsDownIcon size={16} />
         </MessageButton>
-        <MessageButton>
+        <MessageButton label="Gerar novamente">
           <RefreshCwIcon size={16} />
         </MessageButton>
       </div>
@@ -88,14 +91,32 @@ export default function Message({ message, onDone }: MessageProps) {
   );
 }
 
-function MessageButton({ children }: PropsWithChildren) {
+function MessageButton({
+  children,
+  label,
+}: PropsWithChildren<{ label: string }>) {
   return (
     <button
       type="button"
-      aria-label="Gerar novamente"
+      disabled
+      tabIndex={-1}
+      aria-label={label}
       className="size-6 flex items-center justify-center rounded-md hover:bg-user-bubble hover:text-text cursor-not-allowed transition-colors"
     >
       {children}
     </button>
+  );
+}
+
+function ExternalLink({ href, children }: ComponentProps<"a">) {
+  const external = href?.startsWith("http");
+  return (
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
+      {children}
+      {external && <span className="sr-only"> (abre em nova aba)</span>}
+    </a>
   );
 }
