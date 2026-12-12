@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback, useRef } from "react";
 import { COMMANDS, ERROR_RESPONSE, type CommandKey } from "@/lib/content";
-import { fetchResume } from "@/lib/resume";
+
+// Tempo mínimo de "Pensando..." para a resposta não aparecer de forma brusca.
+const MIN_THINKING_MS = 1800;
 
 export type View = "landing" | "chat";
 
@@ -26,11 +28,6 @@ export function useChat() {
   const isTypingRef = useRef(false);
   const requestIdRef = useRef(0);
 
-  // Pré-carrega o currículo para a primeira resposta aparecer sem espera.
-  useEffect(() => {
-    fetchResume().catch(() => {});
-  }, []);
-
   const dispatch = useCallback((key: CommandKey) => {
     if (isTypingRef.current) return;
     isTypingRef.current = true;
@@ -49,10 +46,11 @@ export function useChat() {
     }));
 
     const requestId = ++requestIdRef.current;
-    cmd
-      .respond()
-      .catch(() => ERROR_RESPONSE)
-      .then((text) => {
+    const delay = new Promise((resolve) =>
+      setTimeout(resolve, MIN_THINKING_MS),
+    );
+    Promise.all([cmd.respond().catch(() => ERROR_RESPONSE), delay]).then(
+      ([text]) => {
         // Ignora respostas de uma conversa que já foi encerrada.
         if (requestId !== requestIdRef.current) return;
         setState((s) => ({
@@ -63,7 +61,8 @@ export function useChat() {
               : m,
           ) as Message[],
         }));
-      });
+      },
+    );
   }, []);
 
   const markAssistantDone = useCallback(() => {
@@ -72,7 +71,7 @@ export function useChat() {
       const messages = s.messages.map((m, i) =>
         i === s.messages.length - 1 && m.role === "assistant"
           ? { ...m, done: true }
-          : m
+          : m,
       ) as Message[];
       return { ...s, messages, isTyping: false };
     });

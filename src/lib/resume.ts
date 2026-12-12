@@ -62,20 +62,11 @@ export interface Resume {
   content: Record<Locale, ResumeContent>;
 }
 
-let cached: Promise<Resume> | null = null;
-
-/** Busca o currículo no gist. O resultado é reaproveitado; falhas não ficam em cache. */
-export function fetchResume(): Promise<Resume> {
-  cached ??= fetch(RESUME_URL)
-    .then((res) => {
-      if (!res.ok) throw new Error(`Falha ao carregar o currículo (${res.status})`);
-      return res.json() as Promise<Resume>;
-    })
-    .catch((error) => {
-      cached = null;
-      throw error;
-    });
-  return cached;
+/** Busca o currículo no gist, no momento em que a resposta é pedida. */
+export async function fetchResume(): Promise<Resume> {
+  const res = await fetch(RESUME_URL);
+  if (!res.ok) throw new Error(`Falha ao carregar o currículo (${res.status})`);
+  return (await res.json()) as Resume;
 }
 
 const stripProtocol = (url: string) => url.replace(/^https?:\/\//, "");
