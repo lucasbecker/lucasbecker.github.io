@@ -35,18 +35,20 @@ export default function StreamingMessage({
 
   return (
     <div className="flex flex-col gap-7">
-      {displayed && (
-        <div className={`md-content${!done ? " streaming" : ""}`}>
+      {/* Altura mínima de uma linha: evita o spinner pular quando o
+          "Pensando..." dá lugar ao texto. */}
+      <div className={`md-content min-h-[1.45em] ${!done ? "streaming" : ""}`}>
+        {displayed && (
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{displayed}</ReactMarkdown>
-        </div>
-      )}
+        )}
+      </div>
 
       {!done && (
         <div className="pt-2">
           <CircularText
             text="LCS*BCKR*"
             onHover="goBonkers"
-            spinDuration={2}
+            spinDuration={10}
             onHoverChange={setFast}
             onClick={skip}
           />
