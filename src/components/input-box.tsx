@@ -173,7 +173,7 @@ export default function InputBox({
       >
         <div className="relative min-h-7">
           <textarea
-            aria-label="Campo de entrada — pressione / para ver opções ou escreva uma mensagem"
+            aria-label="Campo de entrada: pressione / para ver opções ou escreva uma mensagem"
             tabIndex={disabled ? -1 : 0}
             disabled={disabled}
             value={textareaValue}

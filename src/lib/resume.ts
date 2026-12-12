@@ -95,20 +95,20 @@ export function formatExperience(experience: Experience[]): string {
     .map((job) => {
       const meta = [job.period, job.modality, job.note].filter(Boolean).join(" · ");
       const highlights = job.highlights.map((h) => `- ${h}`).join("\n");
-      return `**${job.role}** — ${job.company}\n*${meta}*\n\n${highlights}`;
+      return `**${job.role}** · ${job.company}\n*${meta}*\n\n${highlights}`;
     })
     .join("\n\n");
 }
 
 export function formatEducation(education: Education[]): string {
   return education
-    .map((e) => `- **${e.degree}** — ${e.institution} (${e.year})`)
+    .map((e) => `- **${e.degree}**, ${e.institution} (${e.year})`)
     .join("\n");
 }
 
 export function formatCertifications(certifications: Certification[]): string {
   return certifications
-    .map((c) => `- ${c.name} — ${c.issuer} (${c.year})`)
+    .map((c) => `- ${c.name}, ${c.issuer} (${c.year})`)
     .join("\n");
 }
 

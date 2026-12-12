@@ -14,14 +14,14 @@ export const COMMANDS = {
   curriculo: {
     label: "Currículo",
     description: "Experiência, stack e formação",
-    prompt: "Me conta sobre o Lucas — experiência, stack e formação.",
+    prompt: "Me conta sobre o Lucas: experiência, stack e formação.",
     respond: async () => {
       const { personal, content } = await fetchResume();
       const pt = content.pt;
 
       return `Claro! Aqui vai um panorama do **${personal.name}** 👇
 
-**${pt.title}** — ${pt.summary}
+${pt.summary}
 
 ### 🛠️ Stack
 ${formatSkills(pt.skills)}
