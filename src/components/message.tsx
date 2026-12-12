@@ -44,7 +44,7 @@ export default function Message({ message, onDone }: MessageProps) {
         <p role="status" className="animate-pulse font-serif text-[17px] leading-[1.45] text-text-muted">
           Pensando...
         </p>
-        <div className="pt-2">
+        <div className="flex pt-2 max-sm:justify-center">
           <CircularText
             text="LCS*BCKR*"
             onHover="goBonkers"
