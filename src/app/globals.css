@@ -149,7 +149,7 @@ body {
   color: var(--color-text);
   font-family: var(--font-serif);
   font-size: 18px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.45;
 }
 
@@ -203,7 +203,7 @@ body {
 
 .md-content strong,
 .md-content b {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-text-soft);
 }
 
